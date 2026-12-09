@@ -1,13 +1,10 @@
-import networkx as nx
 import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-import numpy as np
-
+import networkx as nx
 
 
 def load_from_edge_list(filepath):
     G = nx.Graph()
-    with open(filepath, 'r') as f:
+    with open(filepath, "r") as f:
         for line in f:
             parts = line.strip().split()
             if len(parts) >= 2:
@@ -17,7 +14,7 @@ def load_from_edge_list(filepath):
 
 def load_from_adjacency_list(filepath):
     G = nx.Graph()
-    with open(filepath, 'r') as f:
+    with open(filepath, "r") as f:
         for line in f:
             parts = line.strip().split()
             if parts:
@@ -26,7 +23,6 @@ def load_from_adjacency_list(filepath):
                 for neighbor in parts[1:]:
                     G.add_edge(node, neighbor)
     return G
-
 
 
 def find_connected_components(graph):
@@ -53,7 +49,6 @@ def find_connected_components(graph):
     return components
 
 
-
 def main():
     filepath = "graf1_lista_krawedzi.txt"
 
@@ -64,7 +59,9 @@ def main():
 
     betweenness = nx.betweenness_centrality(G)
 
-    sorted_nodes = sorted(betweenness.keys(), key=lambda n: betweenness[n], reverse=True)
+    sorted_nodes = sorted(
+        betweenness.keys(), key=lambda n: betweenness[n], reverse=True
+    )
     critical_nodes = sorted_nodes[:5]
 
     node_values = [betweenness[n] for n in G.nodes]
@@ -79,7 +76,7 @@ def main():
     max_comp_after_size = max((len(c) for c in components_after), default=0)
     num_components_after = len(components_after)
 
-    color_map = plt.get_cmap('tab20', num_components_after)
+    color_map = plt.get_cmap("tab20", num_components_after)
     node_colors_after = []
 
     comp_dict = {}
@@ -95,21 +92,34 @@ def main():
     print(f"Największa spójna składowa po awarii: {max_comp_after_size} węzłów.")
     print(f"Liczba spójnych składowych (fragmentów) po awarii: {num_components_after}")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 8))
+    _fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 8))
 
     nx.draw_networkx_edges(G, pos, ax=ax1, alpha=0.3)
-    nx.draw_networkx_nodes(G, pos, ax=ax1, node_size=node_sizes,
-                           node_color=node_values, cmap=plt.cm.coolwarm,
-                           edgecolors='gray', linewidths=0.5)
+    nx.draw_networkx_nodes(
+        G,
+        pos,
+        ax=ax1,
+        node_size=node_sizes,
+        node_color=node_values,
+        cmap=plt.cm.coolwarm,
+        edgecolors="gray",
+        linewidths=0.5,
+    )
     ax1.set_title("Sieć przed awarią (wielkość węzła = Betweenness)")
-    ax1.axis('off')
+    ax1.axis("off")
 
     nx.draw_networkx_edges(G_after, pos, ax=ax2, alpha=0.3)
-    nx.draw_networkx_nodes(G_after, pos, ax=ax2, node_size=50,
-                           node_color=node_colors_after,
-                           edgecolors='gray', linewidths=0.5)
+    nx.draw_networkx_nodes(
+        G_after,
+        pos,
+        ax=ax2,
+        node_size=50,
+        node_color=node_colors_after,
+        edgecolors="gray",
+        linewidths=0.5,
+    )
     ax2.set_title(f"Sieć po awarii (rozpad na {num_components_after} fragmentów)")
-    ax2.axis('off')
+    ax2.axis("off")
 
     plt.tight_layout()
     plt.show()
