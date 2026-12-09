@@ -22,15 +22,3 @@ Python algorithmic project combining custom `A*` shortest-path search on 2D maze
 pip install -r requirements.txt
 python maze_astar.py
 python graph_resilience.py
-s
-cat << 'EOF' > .gitignore
-__pycache__/
-*.py[cod]
-*$py.class
-venv/
-.venv/
-env/
-.idea/
-.vscode/
-.DS_Store
-.Rhistory
